@@ -1,0 +1,131 @@
+{
+  "summary": {
+    "total_lineages": 5,
+    "unique_species": 5,
+    "average_completeness": 0.72,
+    "average_confidence": 0.7299999999999999,
+    "marine_organisms": 5,
+    "generated_at": "2025-09-26T21:57:55.682825"
+  },
+  "taxonomic_distribution": {
+    "kingdom": {
+      "Bacteria": 1,
+      "Eukaryota": 1,
+      "Archaea": 1
+    },
+    "phylum": {
+      "Proteobacteria": 1,
+      "Arthropoda": 2,
+      "Euryarchaeota": 1
+    },
+    "class": {
+      "Gammaproteobacteria": 1,
+      "Hexanauplia": 1,
+      "Thermococci": 1
+    },
+    "order": {
+      "Alteromonadales": 1,
+      "Calanoida": 1,
+      "Thermococcales": 1
+    },
+    "family": {
+      "Alteromonadaceae": 1,
+      "Calanidae": 1,
+      "Thermococcaceae": 1
+    },
+    "genus": {
+      "Alteromonas": 1,
+      "Calanus": 1,
+      "Pyrococcus": 1
+    },
+    "species": {
+      "Alteromonas macleodii": 1,
+      "Calanus finmarchicus": 1,
+      "Pyrococcus furiosus": 1,
+      "Unknown marine bacterium": 1,
+      "Deep-sea copepod": 1
+    }
+  },
+  "quality_metrics": {
+    "high_confidence": 3,
+    "medium_confidence": 0,
+    "low_confidence": 2,
+    "complete_lineages": 3
+  },
+  "detailed_lineages": [
+    {
+      "taxid": 516767,
+      "lineage_string": "Bacteria > Proteobacteria > Gammaproteobacteria > Alteromonadales > Alteromonadaceae > Alteromonas > Alteromonas macleodii",
+      "completeness_score": 1.0,
+      "confidence_score": 0.95,
+      "source": "marine_knowledge_base",
+      "marine_relevance": true,
+      "ranks": {
+        "kingdom": "Bacteria",
+        "phylum": "Proteobacteria",
+        "class": "Gammaproteobacteria",
+        "order": "Alteromonadales",
+        "family": "Alteromonadaceae",
+        "genus": "Alteromonas",
+        "species": "Alteromonas macleodii"
+      }
+    },
+    {
+      "taxid": 611732,
+      "lineage_string": "Eukaryota > Arthropoda > Hexanauplia > Calanoida > Calanidae > Calanus > Calanus finmarchicus",
+      "completeness_score": 1.0,
+      "confidence_score": 0.95,
+      "source": "marine_knowledge_base",
+      "marine_relevance": true,
+      "ranks": {
+        "kingdom": "Eukaryota",
+        "phylum": "Arthropoda",
+        "class": "Hexanauplia",
+        "order": "Calanoida",
+        "family": "Calanidae",
+        "genus": "Calanus",
+        "species": "Calanus finmarchicus"
+      }
+    },
+    {
+      "taxid": 11666,
+      "lineage_string": "Archaea > Euryarchaeota > Thermococci > Thermococcales > Thermococcaceae > Pyrococcus > Pyrococcus furiosus",
+      "completeness_score": 1.0,
+      "confidence_score": 0.95,
+      "source": "marine_knowledge_base",
+      "marine_relevance": true,
+      "ranks": {
+        "kingdom": "Archaea",
+        "phylum": "Euryarchaeota",
+        "class": "Thermococci",
+        "order": "Thermococcales",
+        "family": "Thermococcaceae",
+        "genus": "Pyrococcus",
+        "species": "Pyrococcus furiosus"
+      }
+    },
+    {
+      "taxid": 947122,
+      "lineage_string": "Unknown marine bacterium",
+      "completeness_score": 0.3,
+      "confidence_score": 0.4,
+      "source": "pattern_matching",
+      "marine_relevance": true,
+      "ranks": {
+        "species": "Unknown marine bacterium"
+      }
+    },
+    {
+      "taxid": 243762,
+      "lineage_string": "Arthropoda > Deep-sea copepod",
+      "completeness_score": 0.3,
+      "confidence_score": 0.4,
+      "source": "pattern_matching",
+      "marine_relevance": true,
+      "ranks": {
+        "phylum": "Arthropoda",
+        "species": "Deep-sea copepod"
+      }
+    }
+  ]
+}

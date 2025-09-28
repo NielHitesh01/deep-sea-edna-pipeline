@@ -1,0 +1,242 @@
+{
+  "analysis_summary": {
+    "total_samples": 3,
+    "total_comparisons": 3,
+    "analysis_date": "2025-09-26T21:58:35.476160",
+    "confidence_level": 0.95
+  },
+  "diversity_statistics": {
+    "shannon_diversity": {
+      "mean": 1.5908604031996099,
+      "std": 0.11279983274187333,
+      "min": 1.4414895378619854,
+      "max": 1.714042865067218,
+      "median": 1.6170488066696258
+    },
+    "simpson_diversity": {
+      "mean": 0.2544077234786976,
+      "std": 0.040012886517716104,
+      "min": 0.213944096078223,
+      "max": 0.3088969126536573,
+      "median": 0.24038216170421256
+    },
+    "species_richness": {
+      "mean": 7.666666666666667,
+      "std": 0.4714045207910317,
+      "min": "7",
+      "max": "8",
+      "median": 8.0,
+      "total_unique_species": 8
+    }
+  },
+  "marine_specific_metrics": {
+    "endemic_species": {
+      "total": 3,
+      "mean_per_sample": 1.0
+    },
+    "rare_species": {
+      "total": "5",
+      "mean_per_sample": 1.6666666666666667
+    },
+    "depth_diversity": {
+      "mean": 0.6,
+      "samples_with_depth_data": 3
+    }
+  },
+  "community_similarity": {
+    "average_jaccard_similarity": 0.3181818181818182,
+    "average_bray_curtis_similarity": 0.4489830032553023,
+    "highly_similar_pairs": 0,
+    "significant_differences": 0
+  },
+  "detailed_indices": [
+    {
+      "sample_id": "deep_sea_sample_1",
+      "diversity_indices": {
+        "shannon": 1.4414895378619854,
+        "simpson": 0.3088969126536573,
+        "inverse_simpson": 3.2373259784607304,
+        "gini_simpson": 0.6911030873463426
+      },
+      "evenness_indices": {
+        "pielou": 0.6932099359222701,
+        "simpson": 0.4046657473075913
+      },
+      "richness_estimators": {
+        "observed": 8,
+        "chao1": 8.0,
+        "chao2": 8.8,
+        "ace": 11.0,
+        "jackknife1": "9",
+        "jackknife2": "10"
+      },
+      "marine_indices": {
+        "endemic_richness": 2,
+        "rare_species": "2",
+        "dominant_ratio": 0.47770700636942676,
+        "depth_diversity": 0.4
+      },
+      "functional_diversity": {
+        "richness": 5.6,
+        "evenness": 0.8161030873463426,
+        "divergence": 0.15161501931440424
+      },
+      "metadata": {
+        "total_abundance": "314",
+        "total_species": 8,
+        "calculation_date": "2025-09-26T21:58:28.025648",
+        "confidence_level": 0.95
+      }
+    },
+    {
+      "sample_id": "deep_sea_sample_2",
+      "diversity_indices": {
+        "shannon": 1.714042865067218,
+        "simpson": 0.213944096078223,
+        "inverse_simpson": 4.67411823149528,
+        "gini_simpson": 0.7860559039217769
+      },
+      "evenness_indices": {
+        "pielou": 0.8242803804345287,
+        "simpson": 0.58426477893691
+      },
+      "richness_estimators": {
+        "observed": 8,
+        "chao1": 8.0,
+        "chao2": 8.8,
+        "ace": 10.0,
+        "jackknife1": "8",
+        "jackknife2": 8
+      },
+      "marine_indices": {
+        "endemic_richness": 1,
+        "rare_species": "2",
+        "dominant_ratio": 0.33676975945017185,
+        "depth_diversity": 0.4
+      },
+      "functional_diversity": {
+        "richness": 5.6,
+        "evenness": 0.911055903921777,
+        "divergence": 0.1054419840944672
+      },
+      "metadata": {
+        "total_abundance": "291",
+        "total_species": 8,
+        "calculation_date": "2025-09-26T21:58:28.729385",
+        "confidence_level": 0.95
+      }
+    },
+    {
+      "sample_id": "shallow_water_sample",
+      "diversity_indices": {
+        "shannon": 1.6170488066696258,
+        "simpson": 0.24038216170421256,
+        "inverse_simpson": 4.160042462845011,
+        "gini_simpson": 0.7596178382957874
+      },
+      "evenness_indices": {
+        "pielou": 0.8309987012785042,
+        "simpson": 0.5942917804064302
+      },
+      "richness_estimators": {
+        "observed": 7,
+        "chao1": 7.0,
+        "chao2": 7.700000000000001,
+        "ace": 7,
+        "jackknife1": "7",
+        "jackknife2": "7"
+      },
+      "marine_indices": {
+        "endemic_richness": 0,
+        "rare_species": "1",
+        "dominant_ratio": 0.3738019169329074,
+        "depth_diversity": 1.0
+      },
+      "functional_diversity": {
+        "richness": 4.8999999999999995,
+        "evenness": 0.9024749811529302,
+        "divergence": 0.11803450999424443
+      },
+      "metadata": {
+        "total_abundance": "626",
+        "total_species": 7,
+        "calculation_date": "2025-09-26T21:58:28.732773",
+        "confidence_level": 0.95
+      }
+    }
+  ],
+  "detailed_comparisons": [
+    {
+      "comparison": "deep_sea_sample_1 vs deep_sea_sample_2",
+      "similarity_indices": {
+        "jaccard": 0.45454545454545453,
+        "sorensen": 0.625,
+        "bray_curtis": 0.737190082644628,
+        "morisita_horn": 0.9233243502911086
+      },
+      "dissimilarity_measures": {
+        "jaccard_distance": 0.5454545454545454,
+        "bray_curtis_distance": 0.26280991735537196,
+        "euclidean_distance": 69.83552104767315
+      },
+      "shared_diversity": {
+        "shared_species": 5,
+        "unique_to_sample1": 3,
+        "unique_to_sample2": 3
+      },
+      "statistics": {
+        "p_value": 1.0,
+        "significance_level": 0.05,
+        "is_significant": "False"
+      }
+    },
+    {
+      "comparison": "deep_sea_sample_1 vs shallow_water_sample",
+      "similarity_indices": {
+        "jaccard": 0.25,
+        "sorensen": 0.4,
+        "bray_curtis": 0.2978723404255319,
+        "morisita_horn": 0.4555826166688159
+      },
+      "dissimilarity_measures": {
+        "jaccard_distance": 0.75,
+        "bray_curtis_distance": 0.7021276595744681,
+        "euclidean_distance": 275.27077578268273
+      },
+      "shared_diversity": {
+        "shared_species": 3,
+        "unique_to_sample1": 5,
+        "unique_to_sample2": 4
+      },
+      "statistics": {
+        "p_value": 1.0,
+        "significance_level": 0.05,
+        "is_significant": "False"
+      }
+    },
+    {
+      "comparison": "deep_sea_sample_2 vs shallow_water_sample",
+      "similarity_indices": {
+        "jaccard": 0.25,
+        "sorensen": 0.4,
+        "bray_curtis": 0.311886586695747,
+        "morisita_horn": 0.5199175363939804
+      },
+      "dissimilarity_measures": {
+        "jaccard_distance": 0.75,
+        "bray_curtis_distance": 0.688113413304253,
+        "euclidean_distance": 263.9299149395536
+      },
+      "shared_diversity": {
+        "shared_species": 3,
+        "unique_to_sample1": 5,
+        "unique_to_sample2": 4
+      },
+      "statistics": {
+        "p_value": 1.0,
+        "significance_level": 0.05,
+        "is_significant": "False"
+      }
+    }
+  ]
+}

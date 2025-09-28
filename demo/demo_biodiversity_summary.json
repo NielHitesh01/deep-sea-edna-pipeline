@@ -1,0 +1,52 @@
+{
+  "overview": {
+    "total_samples": 1,
+    "total_sequences": 50,
+    "total_species": 5,
+    "generated_at": "2025-09-26T21:57:34.707180"
+  },
+  "biodiversity_metrics": {
+    "average_shannon_diversity": 1.4897503188505912,
+    "average_simpson_diversity": 0.7555555555555555,
+    "average_species_count": 5.0
+  },
+  "taxonomic_distribution": {
+    "top_kingdoms": [
+      [
+        "Eukaryota",
+        3
+      ],
+      [
+        "Bacteria",
+        2
+      ]
+    ],
+    "top_phyla": [
+      [
+        "Alveolata",
+        1
+      ],
+      [
+        "Bacteroidetes",
+        1
+      ],
+      [
+        "Opisthokonta",
+        1
+      ],
+      [
+        "Proteobacteria",
+        1
+      ],
+      [
+        "Stramenopiles",
+        1
+      ]
+    ]
+  },
+  "sampling_coverage": {
+    "min_depth_meters": 4500.0,
+    "max_depth_meters": 4500.0,
+    "average_depth_meters": 4500.0
+  }
+}

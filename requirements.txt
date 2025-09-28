@@ -1,0 +1,233 @@
+# Deep Sea eDNA Pipeline - Complete Requirements
+# Version: 2.0.0
+# Last Updated: September 26, 2025
+# Description: All dependencies for the Deep-Sea eDNA Pipeline application
+
+# ===================================
+# Data Processing and Analysis
+# ===================================
+
+# Core Data Science Stack
+pandas>=2.0.0                           # Data manipulation and analysis
+numpy>=1.24.0                           # Numerical computing foundation
+scipy>=1.10.0                           # Scientific computing algorithms
+scikit-learn>=1.3.0                     # Machine learning library
+
+# Scientific Visualization and Plotting
+matplotlib>=3.7.0                       # Scientific plotting and visualization
+seaborn>=0.12.0                         # Statistical data visualization
+Pillow>=10.0.0                          # Image processing for data visualization
+
+# File Format Support
+openpyxl>=3.1.0                         # Excel file reading/writing
+xlsxwriter>=3.1.0                       # Excel file creation and formatting
+h5py>=3.9.0                             # HDF5 file format support
+tables>=3.8.0                           # PyTables for structured data
+
+# ===================================
+# Bioinformatics and Sequence Analysis
+# ===================================
+
+# Essential Bioinformatics
+biopython>=1.81                         # Biological sequence analysis
+pyfasta>=0.5.2                          # Fast FASTA file processing
+Bio>=1.5.9                              # Extended biological sequence tools
+
+# NCBI Integration
+ncbi-genome-download>=0.3.3             # Automated genome downloading
+ncbi-datasets-pylib>=15.15.0            # NCBI Datasets API
+eutils>=0.6.0                           # NCBI E-utilities wrapper
+
+# Sequence Processing
+regex>=2023.6.3                         # Advanced regular expressions
+python-Levenshtein>=0.21.1              # String distance calculations
+pyfaidx>=0.7.2.1                        # FASTA file indexing and retrieval
+skbio>=0.5.8                            # Scikit-bio for bioinformatics
+pyani>=0.2.12                           # Average Nucleotide Identity calculations
+
+# Bioinformatics File Formats
+pysam>=0.21.0                           # SAM/BAM file processing
+pyvcf>=0.6.8                            # VCF file parsing
+pybedtools>=0.9.0                       # BED file manipulation
+screed>=1.1.2                           # FASTA/FASTQ file parsing
+sourmash>=4.8.0                         # MinHash sketches for sequence comparison
+
+# BLAST and Alignment Tools
+bioservices>=1.10.4                     # Web service access including BLAST
+blast-radius>=0.1.13                    # BLAST result visualization
+
+# Phylogenetics and Taxonomy
+ete3>=3.1.3                             # Phylogenetic tree analysis
+dendropy>=4.5.2                         # Phylogenetic computing library
+toytree>=2.0.1                          # Tree visualization
+
+# ===================================
+# Machine Learning and Deep Learning
+# ===================================
+
+# Deep Learning Frameworks
+tensorflow>=2.13.0                      # Google's ML framework
+torch>=2.0.0                            # PyTorch deep learning
+torchvision>=0.15.0                     # Computer vision models
+torchaudio>=2.0.0                       # Audio processing models
+transformers>=4.30.0                    # Hugging Face transformers
+
+# ML Utilities
+cloudpickle>=2.2.0                      # Extended pickling capabilities
+pickle5>=0.0.12                         # Enhanced pickle protocol
+joblib>=1.3.0                           # Efficient serialization for ML models
+
+# ===================================
+# Database and Storage
+# ===================================
+
+# Database Connectivity
+sqlalchemy>=2.0.0                       # SQL toolkit and ORM
+redis>=4.6.0                            # Redis client for caching
+pymongo>=4.4.0                          # MongoDB driver for sequence databases
+alembic>=1.11.0                         # Database migrations
+dataset>=1.6.0                          # Simplified database interactions
+
+# ===================================
+# HTTP and API Management
+# ===================================
+
+# HTTP and API Clients  
+requests>=2.31.0                        # HTTP library for API calls
+urllib3>=2.0.0                          # Advanced HTTP client
+httpx>=0.24.0                           # Async HTTP client
+aiohttp>=3.8.0                          # Asynchronous HTTP client/server
+requests-cache>=1.1.0                   # API response caching
+
+# Rate Limiting and API Management
+ratelimit>=2.2.1                        # API rate limiting
+tenacity>=8.2.0                         # Retry with exponential backoff
+backoff>=2.2.1                          # Decorator for retry logic
+
+# XML and Data Parsing (NCBI formats)
+lxml>=4.9.0                             # XML parsing for NCBI responses
+xmltodict>=0.13.0                       # XML to dictionary conversion
+beautifulsoup4>=4.12.0                  # HTML/XML parsing
+defusedxml>=0.7.1                       # Secure XML parsing
+
+# ===================================
+# Configuration and Environment
+# ===================================
+
+# Configuration Management
+pyyaml>=6.0                             # YAML configuration files
+python-dotenv>=1.0.0                    # Environment variable loading
+toml>=0.10.2                            # TOML file parsing
+
+# Date and Time
+python-dateutil>=2.8.2                  # Extended date parsing
+pytz>=2023.3                            # Timezone handling
+
+# ===================================
+# Caching and Performance
+# ===================================
+
+# Caching Solutions
+diskcache>=5.6.1                        # Persistent disk-based cache
+cachetools>=5.3.0                       # Various caching algorithms
+
+# Performance Monitoring
+psutil>=5.9.0                           # System and process monitoring
+memory-profiler>=0.60.0                 # Memory usage profiling
+
+# ===================================
+# Utilities and Helpers
+# ===================================
+
+# Progress and UI Enhancements  
+tqdm>=4.65.0                            # Progress bars
+rich>=13.4.0                            # Rich text and beautiful formatting
+click>=8.1.0                            # Command line interface creation
+
+# Data Validation
+pydantic>=2.0.0                         # Data validation using type hints
+jsonschema>=4.18.0                      # JSON schema validation
+marshmallow>=3.19.0                     # Schema validation for API responses
+cerberus>=1.3.4                         # Lightweight data validation
+
+# File Operations
+watchdog>=3.0.0                         # File system event monitoring
+py7zr>=0.20.0                           # 7-Zip archive support
+
+# ===================================
+# Logging and Monitoring
+# ===================================
+
+# Logging Infrastructure
+loguru>=0.7.0                           # Enhanced logging with rotation
+colorlog>=6.7.0                         # Colored console logging
+structlog>=23.1.0                       # Structured logging for APIs
+python-json-logger>=2.0.7               # JSON formatted logging
+sentry-sdk>=1.28.0                      # Error tracking and monitoring
+
+# ===================================
+# Testing Framework
+# ===================================
+
+# Core Testing
+pytest>=7.4.0                          # Testing framework
+pytest-cov>=4.1.0                      # Coverage reporting
+
+# ===================================
+# Documentation and Reporting
+# ===================================
+
+# Report Generation
+reportlab>=4.0.0                       # PDF report generation
+jinja2>=3.1.0                           # Template engine
+
+# ===================================
+# Serialization and Data Exchange
+# ===================================
+
+# Enhanced Serialization
+orjson>=3.9.0                          # Fast JSON library
+msgpack>=1.0.0                         # Efficient binary serialization
+
+# ===================================
+# Networking and Remote Access
+# ===================================
+
+# SSH and Remote Execution
+paramiko>=3.2.0                        # SSH client implementation
+fabric>=3.1.0                           # Remote execution and deployment
+
+# ===================================
+# Quality Control
+# ===================================
+
+# Quality Control Tools
+multiqc>=1.15                           # Aggregate quality control reports
+
+# ===================================
+# Installation Notes
+# ===================================
+
+# Standard Installation:
+# pip install -r requirements.txt
+
+# GPU Support for TensorFlow:
+# pip install tensorflow[and-cuda]
+
+# GPU Support for PyTorch:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+
+# System Requirements:
+# - Python 3.8+
+# - 8GB+ RAM (16GB+ recommended for ML training)
+# - NCBI BLAST+ 2.13.0+ (manual installation required)
+# - CUDA 11.8+ for GPU support (optional)
+
+# Platform-Specific Notes:
+# Windows: May require Visual Studio Build Tools
+# macOS: Homebrew recommended for system dependencies  
+# Linux: Install build-essential python3-dev
+
+# Total Packages: ~80 packages
+# Estimated Install Size: ~3GB
+# Installation Time: ~20-40 minutes

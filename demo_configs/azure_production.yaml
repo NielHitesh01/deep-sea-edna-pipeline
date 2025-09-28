@@ -1,0 +1,142 @@
+credentials:
+  client_id: ${AZURE_CLIENT_ID}
+  client_secret: ${AZURE_CLIENT_SECRET}
+  subscription_id: ${AZURE_SUBSCRIPTION_ID}
+  tenant_id: ${AZURE_TENANT_ID}
+monitoring:
+  alerts:
+  - metric: Percentage CPU
+    name: High CPU Usage
+    operator: GreaterThan
+    threshold: 85.0
+  - metric: Disk Used Percentage
+    name: Low Disk Space
+    operator: GreaterThan
+    threshold: 90.0
+  application_insights: true
+  log_analytics: true
+provider: azure
+region: East US
+resources:
+  batch:
+    account_name: edna-batch-account
+    max_tasks_per_node: 4
+    pool_id: edna-processing-pool
+    vm_size: Standard_D2s_v3
+  compute:
+    admin_username: ednauser
+    authentication: ssh_key
+    custom_script: '#!/bin/bash
+
+      # Deep-Sea eDNA Pipeline Setup Script for Azure
+
+
+      # Update system
+
+      apt-get update -y
+
+      apt-get upgrade -y
+
+
+      # Install Docker
+
+      apt-get install -y docker.io
+
+      systemctl start docker
+
+      systemctl enable docker
+
+      usermod -a -G docker $USER
+
+
+      # Install Python 3.9
+
+      apt-get install -y python3.9 python3.9-pip python3.9-dev
+
+      update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.9 1
+
+
+      # Install required packages
+
+      pip3 install azure-storage-blob azure-batch pandas numpy scipy scikit-learn
+      biopython
+
+
+      # Install Azure CLI
+
+      curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+
+
+      # Create application directory
+
+      mkdir -p /opt/edna-pipeline
+
+      chown ednauser:ednauser /opt/edna-pipeline
+
+
+      # Install BLAST+
+
+      wget https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ncbi-blast-2.13.0+-x64-linux.tar.gz
+
+      tar -xzf ncbi-blast-2.13.0+-x64-linux.tar.gz
+
+      cp ncbi-blast-2.13.0+/bin/* /usr/local/bin/
+
+
+      # Install VSEARCH
+
+      wget https://github.com/torognes/vsearch/releases/download/v2.21.1/vsearch-2.21.1-linux-x86_64.tar.gz
+
+      tar -xzf vsearch-2.21.1-linux-x86_64.tar.gz
+
+      cp vsearch-2.21.1-linux-x86_64/bin/vsearch /usr/local/bin/
+
+
+      # Install Azure Monitor agent
+
+      wget https://aka.ms/azcmagent -O ~/install_linux_azcmagent.sh
+
+      bash ~/install_linux_azcmagent.sh
+
+
+      echo "Setup completed" > /var/log/edna-setup.log
+
+      '
+    image:
+      offer: 0001-com-ubuntu-server-focal
+      publisher: Canonical
+      sku: 20_04-lts-gen2
+      version: latest
+    max_instances: 20
+    min_instances: 1
+    os_type: Linux
+    vm_size: Standard_D8s_v3
+  database:
+    backup_retention_days: 7
+    database_name: marine_biodiversity
+    geo_redundant_backup: true
+    server_name: edna-sql-server
+    sku: GP_Gen5_2
+    storage_mb: 512000
+  storage:
+    account_name: deepseaednadata
+    account_type: Standard_LRS
+    containers:
+    - raw-sequences
+    - processed-results
+    - analysis-reports
+    - temp-storage
+    lifecycle_management:
+      archive_after_days: 90
+      cool_after_days: 30
+      delete_after_days: 2555
+scaling:
+  cooldown_minutes: 5
+  scale_in_threshold: 30.0
+  scale_out_threshold: 80.0
+  target_cpu_percentage: 70.0
+tags:
+  CostCenter: Research-CMLRE
+  Environment: Production
+  Project: Deep-Sea-eDNA-Pipeline
+  Team: Marine-Bioinformatics

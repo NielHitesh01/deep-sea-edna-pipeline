@@ -1,0 +1,137 @@
+credentials:
+  access_key_id: ${AWS_ACCESS_KEY_ID}
+  secret_access_key: ${AWS_SECRET_ACCESS_KEY}
+monitoring:
+  alarms:
+  - comparison: GreaterThanThreshold
+    metric: CPUUtilization
+    name: HighCPUUtilization
+    threshold: 85.0
+  - comparison: GreaterThanThreshold
+    metric: DiskSpaceUtilization
+    name: LowDiskSpace
+    threshold: 90.0
+  cloudwatch_logs: true
+  metrics_collection: true
+provider: aws
+region: us-east-1
+resources:
+  batch:
+    compute_environment: edna-processing-env
+    job_definition: edna-analysis-job
+    job_queue: edna-job-queue
+  compute:
+    ami_id: ami-0abcdef1234567890
+    instance_type: c5.xlarge
+    key_name: edna-pipeline-key
+    max_instances: 20
+    min_instances: 1
+    security_groups:
+    - sg-edna-pipeline
+    user_data: '#!/bin/bash
+
+      # Deep-Sea eDNA Pipeline Setup Script for AWS
+
+
+      # Update system
+
+      yum update -y
+
+
+      # Install Docker
+
+      amazon-linux-extras install docker -y
+
+      systemctl start docker
+
+      systemctl enable docker
+
+      usermod -a -G docker ec2-user
+
+
+      # Install Python 3.9
+
+      amazon-linux-extras install python3.8 -y
+
+      python3 -m pip install --upgrade pip
+
+
+      # Install required packages
+
+      pip3 install boto3 biopython pandas numpy scipy scikit-learn
+
+
+      # Install AWS CLI v2
+
+      curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+
+      unzip awscliv2.zip
+
+      sudo ./aws/install
+
+
+      # Create application directory
+
+      mkdir -p /opt/edna-pipeline
+
+      chown ec2-user:ec2-user /opt/edna-pipeline
+
+
+      # Install BLAST+
+
+      wget https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ncbi-blast-2.13.0+-x64-linux.tar.gz
+
+      tar -xzf ncbi-blast-2.13.0+-x64-linux.tar.gz
+
+      cp ncbi-blast-2.13.0+/bin/* /usr/local/bin/
+
+
+      # Install VSEARCH
+
+      wget https://github.com/torognes/vsearch/releases/download/v2.21.1/vsearch-2.21.1-linux-x86_64.tar.gz
+
+      tar -xzf vsearch-2.21.1-linux-x86_64.tar.gz
+
+      cp vsearch-2.21.1-linux-x86_64/bin/vsearch /usr/local/bin/
+
+
+      # Configure CloudWatch agent
+
+      wget https://s3.amazonaws.com/amazoncloudwatch-agent/amazon_linux/amd64/latest/amazon-cloudwatch-agent.rpm
+
+      rpm -U ./amazon-cloudwatch-agent.rpm
+
+
+      # Signal completion
+
+      /opt/aws/bin/cfn-signal -e $? --stack ${AWS::StackName} --resource AutoScalingGroup
+      --region ${AWS::Region}
+
+      '
+  database:
+    allocated_storage: 500
+    backup_retention: 7
+    engine: postgres
+    instance_class: db.t3.medium
+    multi_az: true
+  storage:
+    bucket_name: deep-sea-edna-data
+    lifecycle_rules:
+    - id: archive-old-data
+      status: Enabled
+      transitions:
+      - days: 30
+        storage_class: GLACIER
+      - days: 365
+        storage_class: DEEP_ARCHIVE
+    storage_class: STANDARD_IA
+scaling:
+  cooldown_minutes: 5
+  scale_down_threshold: 30.0
+  scale_up_threshold: 80.0
+  target_cpu_utilization: 70.0
+tags:
+  CostCenter: Research-CMLRE
+  Environment: Production
+  Project: Deep-Sea-eDNA-Pipeline
+  Team: Marine-Bioinformatics

@@ -1,0 +1,231 @@
+# Deep-Sea eDNA Analysis Pipeline - Docker Compose Configuration
+# This file defines the complete containerized environment for the pipeline
+# with support for different deployment scenarios
+
+version: '3.8'
+
+services:
+  # Main pipeline service
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        ENABLE_GPU: ${ENABLE_GPU:-false}
+        TORCH_VERSION: ${TORCH_VERSION:-2.1.0}
+        TRANSFORMERS_VERSION: ${TRANSFORMERS_VERSION:-4.35.0}
+    image: deep-sea-edna-pipeline:latest
+    container_name: edna-pipeline
+    
+    # Resource limits
+    mem_limit: ${MEM_LIMIT:-8g}
+    cpus: ${CPU_LIMIT:-4}
+    
+    # GPU support (uncomment for GPU-enabled deployment)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    
+    # Environment variables
+    environment:
+      - PIPELINE_LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - PIPELINE_THREADS=${THREADS:-4}
+      - PYTHONPATH=/app
+      - CUDA_VISIBLE_DEVICES=${CUDA_DEVICES:-}
+      - TRANSFORMERS_CACHE=/models/transformers_cache
+      - HF_HOME=/models/huggingface
+    
+    # Volume mounts
+    volumes:
+      # Data volumes
+      - ${DATA_DIR:-./data}:/data:ro
+      - ${OUTPUT_DIR:-./output}:/output:rw
+      - ${MODELS_DIR:-./models}:/models:rw
+      
+      # Temporary and cache directories
+      - pipeline-tmp:/tmp
+      - transformers-cache:/models/transformers_cache
+      - huggingface-cache:/models/huggingface
+      
+      # Optional: Mount configuration files
+      - ${CONFIG_DIR:-./config}:/config:ro
+    
+    # Network configuration
+    networks:
+      - pipeline-network
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.path.append('/app'); from src.models.cnn_classifier import create_cnn_model; print('OK')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    
+    # Default command (can be overridden)
+    command: ["help"]
+
+  # GPU-enabled pipeline service (alternative configuration)
+  pipeline-gpu:
+    extends:
+      service: pipeline
+    
+    # GPU-specific configuration
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: ${GPU_COUNT:-all}
+              capabilities: [gpu]
+    
+    environment:
+      - PIPELINE_LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - PIPELINE_THREADS=${THREADS:-4}
+      - PYTHONPATH=/app
+      - CUDA_VISIBLE_DEVICES=${CUDA_DEVICES:-0}
+      - TRANSFORMERS_CACHE=/models/transformers_cache
+      - HF_HOME=/models/huggingface
+      - TORCH_CUDA_ARCH_LIST=${CUDA_ARCH_LIST:-"6.0;6.1;7.0;7.5;8.0;8.6"}
+    
+    profiles:
+      - gpu
+    
+    container_name: edna-pipeline-gpu
+
+  # Jupyter notebook service for interactive analysis
+  notebook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        ENABLE_GPU: ${ENABLE_GPU:-false}
+    image: deep-sea-edna-pipeline:latest
+    container_name: edna-notebook
+    
+    ports:
+      - "${JUPYTER_PORT:-8888}:8888"
+    
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - JUPYTER_TOKEN=${JUPYTER_TOKEN:-pipeline123}
+      - PYTHONPATH=/app
+    
+    volumes:
+      - ${DATA_DIR:-./data}:/data:ro
+      - ${OUTPUT_DIR:-./output}:/output:rw
+      - ${MODELS_DIR:-./models}:/models:rw
+      - ${NOTEBOOK_DIR:-./notebooks}:/notebooks:rw
+    
+    command: >
+      bash -c "pip install jupyterlab &&
+               jupyter lab --ip=0.0.0.0 --port=8888 --no-browser 
+               --allow-root --notebook-dir=/notebooks 
+               --ServerApp.token='${JUPYTER_TOKEN:-pipeline123}'"
+    
+    networks:
+      - pipeline-network
+    
+    profiles:
+      - notebook
+
+  # MongoDB service for storing analysis results (optional)
+  mongodb:
+    image: mongo:6.0
+    container_name: edna-mongodb
+    
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_USER:-admin}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASSWORD:-pipeline123}
+      - MONGO_INITDB_DATABASE=edna_pipeline
+    
+    volumes:
+      - mongodb-data:/data/db
+      - mongodb-config:/data/configdb
+      - ./docker/mongodb-init:/docker-entrypoint-initdb.d:ro
+    
+    networks:
+      - pipeline-network
+    
+    profiles:
+      - database
+
+  # MinIO service for object storage (optional)
+  minio:
+    image: minio/minio:latest
+    container_name: edna-minio
+    
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    
+    environment:
+      - MINIO_ROOT_USER=${MINIO_USER:-admin}
+      - MINIO_ROOT_PASSWORD=${MINIO_PASSWORD:-pipeline123}
+    
+    volumes:
+      - minio-data:/data
+    
+    command: server /data --console-address ":9001"
+    
+    networks:
+      - pipeline-network
+    
+    profiles:
+      - storage
+
+  # Monitoring service with Grafana (optional)
+  monitoring:
+    image: grafana/grafana:latest
+    container_name: edna-monitoring
+    
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-pipeline123}
+    
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./docker/grafana-dashboards:/etc/grafana/provisioning/dashboards:ro
+    
+    networks:
+      - pipeline-network
+    
+    profiles:
+      - monitoring
+
+# Named volumes for persistent data
+volumes:
+  pipeline-tmp:
+    driver: local
+  transformers-cache:
+    driver: local
+  huggingface-cache:
+    driver: local
+  mongodb-data:
+    driver: local
+  mongodb-config:
+    driver: local
+  minio-data:
+    driver: local
+  grafana-data:
+    driver: local
+
+# Custom network
+networks:
+  pipeline-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

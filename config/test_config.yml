@@ -1,0 +1,34 @@
+
+
+# Test Configuration for Deep-Sea eDNA Pipeline
+# Basic settings for pipeline testing
+
+pipeline:
+  name: "test_pipeline"
+  version: "2.0.0"
+  
+data:
+  input_dir: "test_data"
+  output_dir: "results"
+  temp_dir: "temp"
+  
+processing:
+  k_mer_size: 6
+  sequence_length: 1000
+  batch_size: 32
+  
+models:
+  cnn:
+    enabled: true
+    architecture: "basic"
+    epochs: 5
+  transformer:
+    enabled: false
+    
+analysis:
+  ncbi_enabled: false
+  demo_mode: true
+  
+logging:
+  level: "INFO"
+  file: "logs/pipeline.log"

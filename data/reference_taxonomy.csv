@@ -1,0 +1,4 @@
+sequence_id,kingdom,phylum,class,order,family,genus,species
+seq1_marine_bacteria,Bacteria,Proteobacteria,Gammaproteobacteria,Unknown,Unknown,Unknown,Unknown
+seq2_marine_archaea,Archaea,Thaumarchaeota,Nitrososphaeria,Unknown,Unknown,Unknown,Unknown
+seq3_marine_protist,Eukaryota,Unknown,Marine_Protist,Unknown,Unknown,Unknown,Unknown

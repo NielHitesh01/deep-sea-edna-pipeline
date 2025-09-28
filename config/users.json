@@ -1,0 +1,30 @@
+{
+  "admin": {
+    "username": "admin",
+    "email": "admin@research.org",
+    "password_hash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "full_name": "Dr. Marine Bio",
+    "role": "administrator",
+    "avatar": "MB",
+    "created_at": "2025-09-25T08:05:03.249996",
+    "preferences": {
+      "theme": "light",
+      "notifications": true,
+      "auto_save": true
+    }
+  },
+  "researcher": {
+    "username": "researcher",
+    "email": "researcher@lab.org",
+    "password_hash": "381fa94c49882e0a06845ff8aa9df705412448592bc9a4e637dc3dcd0e543968",
+    "full_name": "Dr. Ocean Explorer",
+    "role": "researcher",
+    "avatar": "OE",
+    "created_at": "2025-09-25T08:05:03.249996",
+    "preferences": {
+      "theme": "ocean",
+      "notifications": true,
+      "auto_save": false
+    }
+  }
+}
